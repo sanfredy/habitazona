@@ -1,0 +1,20 @@
+habitazona/
+├── README.md
+├── server/                 # Backend Express + MongoDB
+│   ├── package.json
+│   ├── server.js          # Servidor principal
+│   ├── .env               # Variables de entorno
+│   ├── models/
+│   │   └── Publicacion.js # Esquema MongoDB
+│   └── routes/
+│       └── publicaciones.js # API REST endpoints
+├── client/                # Frontend React + Vite
+│   ├── package.json
+│   ├── vite.config.js
+│   ├── index.html
+│   └── src/
+│       ├── main.jsx       # Entrada React
+│       ├── App.jsx        # Componente principal
+│       ├── components/    # Componentes UI
+│       └── services/      # Cliente API
+└── scripts/              # Guías de deploy

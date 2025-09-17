@@ -1,0 +1,89 @@
+/* Estilos personalizados para Habitazona */
+
+:root {
+  --primary-color: #0d6efd;
+  --success-color: #25d366;
+  --border-radius: 0.375rem;
+}
+
+/* Navbar personalizado */
+.navbar-brand {
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+.nav-link.btn {
+  border: none !important;
+  background: transparent !important;
+  color: rgba(255, 255, 255, 0.8) !important;
+  margin: 0 0.25rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+}
+
+.nav-link.btn:hover {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+}
+
+.nav-link.btn.active {
+  color: white !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  font-weight: 600;
+}
+
+/* Cards de publicaciones */
+.card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+/* Botón WhatsApp */
+.btn-success {
+  background-color: var(--success-color);
+  border-color: var(--success-color);
+}
+
+.btn-success:hover {
+  background-color: #128c7e;
+  border-color: #128c7e;
+}
+
+/* Hero section */
+.display-4 {
+  background: linear-gradient(135deg, var(--primary-color), #0052cc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Badges de zona */
+.badge.bg-secondary {
+  background-color: #e9ecef !important;
+  color: #495057 !important;
+  font-weight: normal;
+  padding: 0.5rem 0.75rem;
+  border-radius: 50px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .navbar-brand {
+    font-size: 1.25rem !important;
+  }
+  
+  .display-4 {
+    font-size: 2rem !important;
+  }
+}
+
+/* Scroll suave */
+html {
+  scroll-behavior: smooth;
+}
