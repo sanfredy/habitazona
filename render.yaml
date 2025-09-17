@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: habitazona-api
+    env: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    plan: free
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://fredy2137:JYUQYNmpiD6kR8z7@habitazonacluster.v4mlxas.mongodb.net/habitazona?retryWrites=true&w=majority
+      - key: NODE_ENV
+        value: production
+      - key: FRONTEND_URL
+        value: https://habitazona.vercel.app
