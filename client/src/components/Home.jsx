@@ -2,6 +2,9 @@ import React, { useState, useEffect } from 'react';
 import PublicacionCard from './PublicacionCard';
 import { obtenerPublicaciones } from '../services/api';
 
+/**
+ * Página principal que muestra publicaciones recientes.
+ */
 function Home() {
   const [publicaciones, setPublicaciones] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -15,8 +18,8 @@ function Home() {
       setLoading(true);
       const data = await obtenerPublicaciones({ limit: 8 });
       setPublicaciones(data.publicaciones || []);
-    } catch (err) {
-      console.error('Error cargando publicaciones:', err);
+    } catch (error) {
+      console.error("Error cargando publicaciones:", error);
     } finally {
       setLoading(false);
     }
@@ -24,30 +27,17 @@ function Home() {
 
   return (
     <div className="container py-5">
-      {/* Hero Section */}
-      <div className="row mb-5">
-        <div className="col-lg-8 mx-auto text-center">
-          <h1 className="display-4 fw-bold text-primary mb-3">
-            🏠 Encuentra tu hogar ideal
-          </h1>
-          <p className="lead text-muted">
-            Conectamos arrendadores con inquilinos en Bogotá y Cundinamarca
-          </p>
-          <div className="d-flex flex-wrap justify-content-center gap-2 mt-4">
-            <span className="badge bg-secondary">📍 Suba</span>
-            <span className="badge bg-secondary">📍 Chapinero</span>
-            <span className="badge bg-secondary">📍 Chía</span>
-            <span className="badge bg-secondary">📍 Soacha</span>
-            <span className="badge bg-secondary">📍 +7 zonas más</span>
-          </div>
+      <div className="row mb-5 text-center">
+        <h1 className="display-4 fw-bold text-primary">🏠 Encuentra tu hogar ideal</h1>
+        <p className="lead text-muted">Conectamos arrendadores con inquilinos en Bogotá y Cundinamarca</p>
+        <div className="d-flex justify-content-center flex-wrap gap-2 mt-3">
+          {["Suba", "Chapinero", "Chía", "Soacha", "+7 zonas más"].map((zona) => (
+            <span key={zona} className="badge bg-secondary">📍 {zona}</span>
+          ))}
         </div>
       </div>
 
-      {/* Publicaciones Recientes */}
-      <h2 className="h4 fw-bold mb-4">
-        <i className="fas fa-clock text-primary me-2"></i>
-        Publicaciones Recientes
-      </h2>
+      <h2 className="h4 fw-bold mb-4"><i className="fas fa-clock text-primary me-2"></i> Publicaciones Recientes</h2>
 
       {loading ? (
         <div className="text-center py-5">
@@ -55,7 +45,7 @@ function Home() {
         </div>
       ) : publicaciones.length === 0 ? (
         <div className="text-center py-5">
-          <i className="fas fa-home text-muted" style={{fontSize: '4rem'}}></i>
+          <i className="fas fa-home text-muted" style={{ fontSize: "4rem" }}></i>
           <h3 className="mt-3 text-muted">No hay publicaciones aún</h3>
           <p className="text-muted">¡Sé el primero en publicar!</p>
         </div>

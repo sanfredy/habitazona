@@ -1,28 +1,39 @@
-import React, { useState } from 'react';
-import Navbar from './components/Navbar';
-import Home from './components/Home';
-import Buscar from './components/Buscar';
-import Publicar from './components/Publicar';
+import React, { Suspense, useState } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
+/**
+ * Carga diferida del Playground para mejorar rendimiento y evitar
+ * bloqueos de renderizado en la ruta inicial.
+ */
+const Playground = React.lazy(() => import("./components/Playground"));
+
+/**
+ * App principal con layout vertical (footer al final),
+ * rutas básicas y manejo de fallback de carga.
+ */
 function App() {
-  const [activeTab, setActiveTab] = useState('home');
-
-  const renderContent = () => {
-    switch(activeTab) {
-      case 'home': return <Home />;
-      case 'buscar': return <Buscar />;
-      case 'publicar': return <Publicar />;
-      default: return <Home />;
-    }
-  };
+  const [activeTab, setActiveTab] = useState("playground");
 
   return (
-    <div className="App">
-      <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
-      <main className="container-fluid">
-        {renderContent()}
-      </main>
-    </div>
+    <Router>
+      <div className="d-flex flex-column min-vh-100">
+        <Navbar activeTab={activeTab} setActiveTab={setActiveTab} />
+
+        <main className="flex-fill">
+          <Suspense fallback={<div className="container py-5 text-center">Cargando…</div>}>
+            <Routes>
+              <Route path="/" element={<Navigate to="/playground" replace />} />
+              <Route path="/playground" element={<Playground />} />
+              <Route path="*" element={<div className="container py-5 text-center">Página no encontrada</div>} />
+            </Routes>
+          </Suspense>
+        </main>
+
+        <Footer />
+      </div>
+    </Router>
   );
 }
 

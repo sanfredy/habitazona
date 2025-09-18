@@ -1,0 +1,35 @@
+/* Tema oscuro mínimo y seguro, sin romper variables existentes */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --pg-soft: #0f172a;
+  --pg-border: #1f2937;
+  --pg-bg: #111827;
+  --pg-muted: #9ca3af;
+}
+
+:root[data-theme="dark"] .playground {
+  background: var(--pg-soft);
+}
+
+:root[data-theme="dark"] .playground section {
+  background: var(--pg-bg);
+  border-color: var(--pg-border);
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .text-muted {
+  color: var(--pg-muted);
+}
+
+:root[data-theme="dark"] .playground-controls .btn,
+:root[data-theme="dark"] .pg-toolbar .btn {
+  background: #1f2937;
+  border-color: #374151;
+  color: #e5e7eb;
+}
+
+:root[data-theme="dark"] .card {
+  background: #0b1220;
+  color: #e5e7eb;
+  border-color: #1f2937;
+}

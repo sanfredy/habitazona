@@ -1,21 +1,26 @@
-# 🏠 HABITAZONA - Portal de Arriendos por Zonas
+# 🏠 HABITAZONA — Portal de Arriendos por Zonas
 
-Portal que conecta **arrendadores locales** con **inquilinos potenciales** en Bogotá y Cundinamarca.
+Conectamos arrendadores locales con inquilinos potenciales en **Bogotá y municipios de Cundinamarca**. Este repo incluye un Playground de componentes optimizado para iterar rápido en UX, rendimiento y flujo de datos.
 
 ## 🎯 Características
 
-- ✅ **11 zonas incluidas**: Bogotá (5) + Cundinamarca (6)  
-- ✅ **Contacto directo**: WhatsApp + Email automático
-- ✅ **Filtros inteligentes**: Por zona, precio, tipo
-- ✅ **Diseño responsive**: Bootstrap 5 + React
-- ✅ **Base de datos**: MongoDB Atlas
+- ✅ Zonas iniciales: Bogotá y municipios aledaños (configurables)
+- ✅ Contacto directo: WhatsApp y Email en cada publicación
+- ✅ Filtros avanzados: zona, tipo y rango de precio (persistentes)
+- ✅ Favoritos persistentes: con panel lateral y contador
+- ✅ Virtualización de listas: scroll fluido sin dependencias pesadas
+- ✅ Tema claro/oscuro: con persistencia y atajos
+- ✅ Responsive: maquetación con utilidades tipo Bootstrap
+- ✅ Mock API: datos simulados con latencia y paginación
 
-## 🛠️ Stack Tecnológico
+## 🛠️ Tecnologías
 
-- **Backend**: Node.js + Express + MongoDB Atlas
-- **Frontend**: React + Vite + Bootstrap 5
-- **Deploy**: Render (backend) + Vercel (frontend)
+- Frontend: React + Vite
+- Estilos: utilidades tipo Bootstrap 5
+- Estado y utilidades: Hooks propios (persistencia en localStorage)
+- Mock de datos: servicio local con filtros y paginación
 
-## 🚀 Instalación Local
+> Nota: La implementación productiva contempla Node.js + Express + MongoDB Atlas (no necesaria para correr el Playground).
 
-### Backend
+## 🚀 Instalación local
+
